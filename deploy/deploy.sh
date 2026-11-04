@@ -30,6 +30,10 @@ PROXY_IMAGE="${PROXY_IMAGE:-nginx:1.27-alpine}"
 NETWORK="${NETWORK:-host}"
 UPSTREAM_HOST="${UPSTREAM_HOST:-127.0.0.1}"
 DRAIN_SECONDS="${DRAIN_SECONDS:-10}"   # 프록시를 바꾼 뒤, 예전 버전에 남은 요청이 끝나길 기다리는 시간
+# blue·green이 쓰는 내부 포트. 공용 서버라 APP_PORT+1·+2를 다른 사람이 쓰고 있을 수 있어요 (트러블슈팅: 8361 충돌)
+# 그럴 때는 GitHub Actions의 env에서 비어 있는 포트로 바꿔요
+BLUE_PORT="${BLUE_PORT:-$((APP_PORT + 1))}"
+GREEN_PORT="${GREEN_PORT:-$((APP_PORT + 2))}"
 
 # 배포가 동시에 두 번 돌면 둘 다 같은 색을 골라 서로의 컨테이너를 지울 수 있어요 (Race Condition).
 # 서버에서 잠금 파일을 잡은 쪽만 진행하고, 나머지는 바로 멈춰요. 잠금은 스크립트가 끝나면 저절로 풀려요.
@@ -92,7 +96,7 @@ fi
 
 
 # ── 어느 색에 띄울지 정하기 ─────────────────────────────────────────────
-port_of() { if [ "$1" = blue ]; then echo $((APP_PORT + 1)); else echo $((APP_PORT + 2)); fi; }
+port_of() { if [ "$1" = blue ]; then echo "$BLUE_PORT"; else echo "$GREEN_PORT"; fi; }
 ACTIVE="$(cat "$DEPLOY_DIR/active-color" 2>/dev/null || true)"
 if [ "$ACTIVE" = blue ]; then NEXT=green; else NEXT=blue; fi
 NEXT_PORT=$(port_of "$NEXT")
@@ -105,10 +109,19 @@ PREV_IMAGE="$(docker inspect -f '{{.Config.Image}}' "$CURRENT_CONTAINER" 2>/dev/
 echo "▶ 새 버전 실행: ${NEXT_NAME}"
 mkdir -p "$UPLOAD_DIR" "$PROXY_DIR"
 docker rm -f "$NEXT_NAME" > /dev/null 2>&1 || true   # 지난번 실패로 남은 컨테이너가 있으면 치워요
+# 새 버전을 띄우기 전에 그 포트가 비었는지 확인해요. 다른 프로그램이 쓰고 있으면
+#   ① 새 버전이 "Port already in use"로 못 뜨고 ② 헬스 체크가 그 프로그램의 응답을 우리 앱으로 착각할 수 있어요
+# (localhost라 닫힌 포트는 바로 거절돼요. timeout 명령이 없는 macOS에서도 동작하게 bash만 써요)
+if (exec 3<>"/dev/tcp/127.0.0.1/${NEXT_PORT}") 2>/dev/null; then
+  echo "❌ 포트 ${NEXT_PORT}를 이미 다른 프로그램이 쓰고 있어요. 전환하지 않았어요. 예전 버전(${ACTIVE:-없음})이 그대로 서비스해요."
+  echo "   비어 있는 포트를 골라 deploy.yml·rollback.yml의 BLUE_PORT/GREEN_PORT를 바꿔 주세요 (확인: ss -ltnp | grep :${NEXT_PORT})"
+  exit 1
+fi
 if [ "$NETWORK" = host ]; then
   # --network host: 이 서버는 Docker 기본 네트워크에서 내부망 DB에 닿지 않아서 서버 네트워크를 그대로 써요 (트러블슈팅 1번)
   #                 그래서 -p 대신 SERVER_PORT로 앱이 그 포트에서 직접 열려요
-  net_args=(--network host)
+  #                 SERVER_ADDRESS=127.0.0.1: 프록시만 접속하면 되니 내부 포트를 서버 밖으로 열지 않아요
+  net_args=(--network host -e SERVER_ADDRESS=127.0.0.1)
 else
   net_args=(-p "${NEXT_PORT}:${NEXT_PORT}")
 fi
@@ -134,7 +147,7 @@ for i in $(seq 1 45); do
 done
 if [ "$healthy" != yes ]; then
   echo "❌ 새 버전이 90초 안에 응답하지 않아서 전환하지 않았어요. 예전 버전(${ACTIVE:-없음})이 그대로 서비스해요. 원인(Caused by):"
-  docker logs "$NEXT_NAME" 2>&1 | grep -E "Caused by|ERROR|APPLICATION FAILED" | head -20 || true
+  docker logs "$NEXT_NAME" 2>&1 | grep -E -A3 "Caused by|APPLICATION FAILED|^Description:" | head -30 || true
   echo "--- 마지막 로그 ---"
   docker logs --tail 30 "$NEXT_NAME" 2>&1
   docker rm -f "$NEXT_NAME" > /dev/null 2>&1 || true
