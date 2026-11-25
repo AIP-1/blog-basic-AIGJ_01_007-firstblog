@@ -1,4 +1,5 @@
 <div align="center">
+  <img width="160" height="160" alt="OwnLog 캐릭터" src="images/ownlog-logo.png" />
   <h1>OwnLog (온로그)</h1>
   <p><strong>기록이 시간과 연결로 자라는 멀티유저 블로그 플랫폼입니다.</strong></p>
   <p>누구나 가입해서 자기 블로그를 운영하는 티스토리형 서비스를 1인으로 기획, 설계, 구현, 배포, 운영했습니다.<br/>
@@ -13,9 +14,25 @@
 | 서비스 | <a href="https://ownlog.java21.net/">https://ownlog.java21.net/</a> |
 | 코드 버전 | v1.3.2 (<a href="CHANGELOG.md">CHANGELOG</a>) |
 | 구성 | 화면(React)과 API(Spring Boot)를 Docker 이미지 하나로 배포 |
-| 문서 저장소 | <a href="https://github.com/own-log/ownlog-docs">own-log/ownlog-docs</a> |
+| 문서 저장소 | <a href="https://gitlab.com/nayoungjun0327/ownlog-docs">nayoungjun0327/ownlog-docs</a> |
 
 기존 블로그는 글이 최신순 목록으로 쌓이기만 합니다. OwnLog는 글에 시간 축과 연결 축을 더해 기록이 어떻게 자라 왔는지 보이게 합니다.
+
+## 화면
+
+로컬에서 목업 데이터로 띄워 캡처했습니다.
+
+| 메인 | 블로그 홈(기록 잔디, 곧 열리는 타임캡슐) |
+|---|---|
+| <img alt="메인" src="images/screen-main.png" /> | <img alt="블로그 홈" src="images/screen-blog.png" /> |
+
+| 기록 우주 | 글 상세(이 글을 언급한 글) |
+|---|---|
+| <img alt="기록 우주" src="images/screen-universe.png" /> | <img alt="백링크" src="images/screen-backlinks.png" /> |
+
+봉인 중인 타임캡슐은 본문 대신 카운트다운만 보입니다.
+
+<img alt="봉인된 타임캡슐" src="images/screen-capsule.png" />
 
 ## ✨ 주요 기능
 
@@ -146,12 +163,12 @@ node e2e/run-all.mjs                        # Chrome 필요
 
 ## 📋 문서
 
-문서는 <a href="https://github.com/own-log/ownlog-docs">own-log/ownlog-docs</a>에서 관리합니다. 코드 저장소는 `main`에 푸시하면 배포가 돌기 때문에 문서를 분리했습니다.
+문서는 <a href="https://gitlab.com/nayoungjun0327/ownlog-docs">nayoungjun0327/ownlog-docs</a>에서 관리합니다. 코드 저장소는 `main`에 푸시하면 배포가 돌기 때문에 문서를 분리했습니다.
 
-- 설계: <a href="https://github.com/own-log/ownlog-docs/blob/main/요구사항.md">요구사항</a> · <a href="https://github.com/own-log/ownlog-docs/blob/main/docs/ERD.md">ERD</a> · <a href="https://github.com/own-log/ownlog-docs/blob/main/docs/API명세서.md">API 명세</a> · <a href="https://github.com/own-log/ownlog-docs/blob/main/docs/기록유니버스-설계.md">기록 유니버스 설계</a>
-- 보고서: <a href="https://github.com/own-log/ownlog-docs/blob/main/docs/프로젝트-보고서.md">프로젝트 보고서</a>
-- 운영: <a href="https://github.com/own-log/ownlog-docs/blob/main/docs/트러블슈팅.md">트러블슈팅 24건</a> · <a href="https://github.com/own-log/ownlog-docs/blob/main/docs/점검-보고서.md">전체 코드 점검 보고서</a>
-- 가이드: <a href="https://github.com/own-log/ownlog-docs/blob/main/docs/guide/README.md">개념 가이드 목차</a>
+- 설계: <a href="https://gitlab.com/nayoungjun0327/ownlog-docs/-/blob/main/요구사항.md">요구사항</a> · <a href="https://gitlab.com/nayoungjun0327/ownlog-docs/-/blob/main/docs/ERD.md">ERD</a> · <a href="https://gitlab.com/nayoungjun0327/ownlog-docs/-/blob/main/docs/API명세서.md">API 명세</a> · <a href="https://gitlab.com/nayoungjun0327/ownlog-docs/-/blob/main/docs/기록유니버스-설계.md">기록 유니버스 설계</a>
+- 보고서: <a href="https://gitlab.com/nayoungjun0327/ownlog-docs/-/blob/main/docs/프로젝트-보고서.md">프로젝트 보고서</a>
+- 운영: <a href="https://gitlab.com/nayoungjun0327/ownlog-docs/-/blob/main/docs/트러블슈팅.md">트러블슈팅 24건</a> · <a href="https://gitlab.com/nayoungjun0327/ownlog-docs/-/blob/main/docs/점검-보고서.md">전체 코드 점검 보고서</a>
+- 가이드: <a href="https://gitlab.com/nayoungjun0327/ownlog-docs/-/blob/main/docs/guide/README.md">개념 가이드 목차</a>
 - 이 저장소: <a href="CHANGELOG.md">CHANGELOG</a> · <a href="CLAUDE.md">CLAUDE.md</a> · <a href="docs/image-flow.md">이미지 처리 흐름</a>
 
 ## 🗺 다음 단계
