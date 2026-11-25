@@ -7,7 +7,7 @@
   <p>📅 <b>개발 기간</b> : 2026.10.01 ~ 2026.10.14 (2주) &nbsp;·&nbsp; 🚀 <b>운영 버전</b> : v1.3.2 (2026.11.04 배포)</p>
 </div>
 
-## 📖 개요
+## 개요
 
 | 항목 | 내용 |
 |---|---|
@@ -34,7 +34,7 @@
 
 <img alt="봉인된 타임캡슐" src="images/screen-capsule.png" />
 
-## ✨ 주요 기능
+## 주요 기능
 
 ### 기록 유니버스
 
@@ -62,7 +62,7 @@
 | 소셜 로그인 계정 안전 | 같은 이메일이어도 자동 연결하지 않습니다. 로그인 뒤 JWT 대신 60초짜리 1회용 코드를 교환합니다. |
 | 관련 글 기준 | 제목, 요약, 태그의 TF-IDF 유사도 0.3 이상, 별마다 상위 3개만 잇습니다. |
 
-## 💻 Tech Stacks
+## Tech Stacks
 
 | 구분 | 기술 스택 (Tech Stack) |
 | :--- | :--- |
@@ -72,7 +72,7 @@
 | **Test** | ![JUnit5](https://img.shields.io/badge/JUnit_5-25A162?style=flat&logo=junit5&logoColor=white) ![Testcontainers](https://img.shields.io/badge/Testcontainers-2496ED?style=flat&logo=docker&logoColor=white) ![Chrome](https://img.shields.io/badge/Headless_Chrome_(CDP)-4285F4?style=flat&logo=googlechrome&logoColor=white) |
 | **Infrastructure** | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat&logo=nginx&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white) |
 
-## 🏗 구조
+## 구조
 
 ```
 브라우저 ──https──▶ 공용 Nginx (HTTPS 종료)
@@ -99,7 +99,7 @@
 └── docker-compose.yml                  로컬 PostgreSQL
 ```
 
-## 🚀 배포와 운영
+## 배포와 운영
 
 ```mermaid
 flowchart LR
@@ -132,7 +132,7 @@ flowchart LR
 
 운영 배포 4회(v1.2.0~v1.3.1)는 공용 서버의 8361 포트 충돌로 실패했고, v1.3.2에서 blue와 green 포트를 18361, 18362로 분리해 해결했습니다. 프록시를 처음 설치한 회차의 502 5건은 위 측정에서 제외했습니다. 응답 시간은 p95 0.34~0.42초였습니다.
 
-## ✅ 테스트
+## 테스트
 
 | 구분 | 내용 |
 |---|---|
@@ -140,7 +140,7 @@ flowchart LR
 | 화면 점검 125개 | 헤드리스 Chrome으로 가입, 글쓰기, 캡슐, 우주, 탈퇴를 실제로 누릅니다. 별도 스키마에서 실행합니다. |
 | 보안 기본값 | 마크다운 sanitize, 존재를 숨기는 404, 탈퇴 회원 토큰 거부, 오픈 리다이렉트 방지 |
 
-## ▶ 실행 방법
+## 실행 방법
 
 준비물은 Java 21, Node.js 24, Docker입니다.
 
@@ -161,7 +161,7 @@ node e2e/run-all.mjs                        # Chrome 필요
 
 시연 데이터는 `LOCAL_SQL=1 node scripts/seed-demo.mjs`로 넣습니다. 화면 점검을 별도 스키마에서 돌리는 방법은 <a href="e2e/README.md">e2e/README.md</a>에 있습니다.
 
-## 📋 문서
+## 문서
 
 문서는 <a href="https://gitlab.com/nayoungjun0327/ownlog-docs">nayoungjun0327/ownlog-docs</a>에서 관리합니다. 코드 저장소는 `main`에 푸시하면 배포가 돌기 때문에 문서를 분리했습니다.
 
@@ -171,7 +171,7 @@ node e2e/run-all.mjs                        # Chrome 필요
 - 가이드: <a href="https://gitlab.com/nayoungjun0327/ownlog-docs/-/blob/main/docs/guide/README.md">개념 가이드 목차</a>
 - 이 저장소: <a href="CHANGELOG.md">CHANGELOG</a> · <a href="CLAUDE.md">CLAUDE.md</a> · <a href="docs/image-flow.md">이미지 처리 흐름</a>
 
-## 🗺 다음 단계
+## 다음 단계
 
 알림(캡슐 열림, 내 글 연결, 댓글), 관리자 기능(신고 처리, 회원 정지), 인증 강화(Refresh Token, 로그인 시도 제한), 이미지 리사이즈, 백업과 모니터링을 계획하고 있습니다.
 
